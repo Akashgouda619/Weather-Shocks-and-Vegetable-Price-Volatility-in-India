@@ -35,6 +35,10 @@ An empirical analysis comparing wholesale price volatility, weather anomaly asso
 ```
 
 ## Setup & Usage
+### Quick Launch (Windows)
+Double-click `run_app.bat` (or run `run_app.bat` from Command Prompt / PowerShell) to automatically install dependencies from `requirements.txt`, ensure processed datasets/outputs exist, and launch the Streamlit dashboard.
+
+### Manual Commands
 1. Install dependencies:
    ```bash
    pip install -r requirements.txt
@@ -56,3 +60,4 @@ An empirical analysis comparing wholesale price volatility, weather anomaly asso
    ```bash
    python -m streamlit run app.py
    ```
+
