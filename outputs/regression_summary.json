@@ -1,0 +1,51 @@
+{
+  "disclaimer": "Observational OLS/HAC (Newey-West, maxlags=7) associations only \u2014 not causal proof.",
+  "models": {
+    "Tomato": {
+      "spec1_full12m_log_price": {
+        "target": "log_modal_price",
+        "scope": "All 12 months (excludes arrival quantities)",
+        "n_obs": 321,
+        "r_squared": 0.919,
+        "adj_r_squared": 0.9175
+      },
+      "spec2_10m_with_arrivals": {
+        "target": "log_modal_price",
+        "scope": "Complete-case 10 months with reported arrivals (excludes Jun-Jul 2024)",
+        "n_obs": 260,
+        "r_squared": 0.8994,
+        "adj_r_squared": 0.8966
+      },
+      "spec3_daily_return": {
+        "target": "price_pct_change",
+        "scope": "Trading-day percentage returns vs weather anomalies & YoY inflation",
+        "n_obs": 329,
+        "r_squared": 0.0044,
+        "adj_r_squared": -0.0048
+      }
+    },
+    "Onion": {
+      "spec1_full12m_log_price": {
+        "target": "log_modal_price",
+        "scope": "All 12 months (excludes arrival quantities)",
+        "n_obs": 276,
+        "r_squared": 0.7965,
+        "adj_r_squared": 0.7919
+      },
+      "spec2_10m_with_arrivals": {
+        "target": "log_modal_price",
+        "scope": "Complete-case 10 months with reported arrivals (excludes Jun-Jul 2024)",
+        "n_obs": 231,
+        "r_squared": 0.8195,
+        "adj_r_squared": 0.8138
+      },
+      "spec3_daily_return": {
+        "target": "price_pct_change",
+        "scope": "Trading-day percentage returns vs weather anomalies & YoY inflation",
+        "n_obs": 306,
+        "r_squared": 0.0043,
+        "adj_r_squared": -0.0056
+      }
+    }
+  }
+}

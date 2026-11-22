@@ -1,0 +1,17 @@
+commodity,feature_set,model,n_train,n_test,train_range,test_range,mae,rmse,mape_pct
+Tomato,Model A (No Weather),Naive (Last Observed),251,84,2024-04-02 .. 2024-12-31,2025-01-01 .. 2025-03-31,96.505,118.177,10.55
+Tomato,Model A (No Weather),Ridge Regression,251,84,2024-04-02 .. 2024-12-31,2025-01-01 .. 2025-03-31,111.202,184.246,13.308
+Tomato,Model A (No Weather),Random Forest,251,84,2024-04-02 .. 2024-12-31,2025-01-01 .. 2025-03-31,271.762,320.565,32.862
+Tomato,Model A (No Weather),XGBoost,251,84,2024-04-02 .. 2024-12-31,2025-01-01 .. 2025-03-31,367.808,421.795,43.623
+Tomato,Model B (+ Weather),Naive (Last Observed),251,84,2024-04-02 .. 2024-12-31,2025-01-01 .. 2025-03-31,96.505,118.177,10.55
+Tomato,Model B (+ Weather),Ridge Regression,251,84,2024-04-02 .. 2024-12-31,2025-01-01 .. 2025-03-31,118.724,188.138,13.538
+Tomato,Model B (+ Weather),Random Forest,251,84,2024-04-02 .. 2024-12-31,2025-01-01 .. 2025-03-31,276.403,323.344,33.338
+Tomato,Model B (+ Weather),XGBoost,251,84,2024-04-02 .. 2024-12-31,2025-01-01 .. 2025-03-31,416.017,464.832,48.446
+Onion,Model A (No Weather),Naive (Last Observed),232,79,2024-04-02 .. 2024-12-31,2025-01-01 .. 2025-03-31,281.264,391.777,11.544
+Onion,Model A (No Weather),Ridge Regression,232,79,2024-04-02 .. 2024-12-31,2025-01-01 .. 2025-03-31,240.376,307.565,9.819
+Onion,Model A (No Weather),Random Forest,232,79,2024-04-02 .. 2024-12-31,2025-01-01 .. 2025-03-31,398.102,444.594,15.32
+Onion,Model A (No Weather),XGBoost,232,79,2024-04-02 .. 2024-12-31,2025-01-01 .. 2025-03-31,243.337,333.372,10.524
+Onion,Model B (+ Weather),Naive (Last Observed),232,79,2024-04-02 .. 2024-12-31,2025-01-01 .. 2025-03-31,281.264,391.777,11.544
+Onion,Model B (+ Weather),Ridge Regression,232,79,2024-04-02 .. 2024-12-31,2025-01-01 .. 2025-03-31,265.132,335.897,10.598
+Onion,Model B (+ Weather),Random Forest,232,79,2024-04-02 .. 2024-12-31,2025-01-01 .. 2025-03-31,367.77,421.868,14.337
+Onion,Model B (+ Weather),XGBoost,232,79,2024-04-02 .. 2024-12-31,2025-01-01 .. 2025-03-31,283.193,350.507,11.428

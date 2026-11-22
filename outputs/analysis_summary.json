@@ -1,0 +1,77 @@
+{
+  "train_end_date": "2024-12-31",
+  "test_start_date": "2025-01-01",
+  "model_a_features": [
+    "modal_price_lag1",
+    "modal_price_lag3",
+    "modal_price_lag7",
+    "price_roll7_mean_lag1",
+    "price_roll14_std_lag1",
+    "price_spread_lag1",
+    "quantity_lag1",
+    "quantity_reported_lag1",
+    "cpi_karnataka_general",
+    "cpi_national_vegetables"
+  ],
+  "model_b_features": [
+    "modal_price_lag1",
+    "modal_price_lag3",
+    "modal_price_lag7",
+    "price_roll7_mean_lag1",
+    "price_roll14_std_lag1",
+    "price_spread_lag1",
+    "quantity_lag1",
+    "quantity_reported_lag1",
+    "cpi_karnataka_general",
+    "cpi_national_vegetables",
+    "rainfall_mm_lag1",
+    "rainfall_7d_sum_lag1",
+    "rainfall_anomaly_mm_lag1",
+    "temp_max_anomaly_c_lag1",
+    "temp_min_anomaly_c_lag1",
+    "temp_range_c_lag1"
+  ],
+  "weather_delta_B_minus_A": {
+    "Tomato": {
+      "Ridge Regression": {
+        "mae_delta_B_minus_A": 7.522,
+        "rmse_delta_B_minus_A": 3.891,
+        "weather_improved_mae": false,
+        "weather_improved_rmse": false
+      },
+      "Random Forest": {
+        "mae_delta_B_minus_A": 4.641,
+        "rmse_delta_B_minus_A": 2.779,
+        "weather_improved_mae": false,
+        "weather_improved_rmse": false
+      },
+      "XGBoost": {
+        "mae_delta_B_minus_A": 48.209,
+        "rmse_delta_B_minus_A": 43.037,
+        "weather_improved_mae": false,
+        "weather_improved_rmse": false
+      }
+    },
+    "Onion": {
+      "Ridge Regression": {
+        "mae_delta_B_minus_A": 24.756,
+        "rmse_delta_B_minus_A": 28.332,
+        "weather_improved_mae": false,
+        "weather_improved_rmse": false
+      },
+      "Random Forest": {
+        "mae_delta_B_minus_A": -30.332,
+        "rmse_delta_B_minus_A": -22.726,
+        "weather_improved_mae": true,
+        "weather_improved_rmse": true
+      },
+      "XGBoost": {
+        "mae_delta_B_minus_A": 39.856,
+        "rmse_delta_B_minus_A": 17.135,
+        "weather_improved_mae": false,
+        "weather_improved_rmse": false
+      }
+    }
+  },
+  "disclaimer": "Observational OLS/HAC (Newey-West, maxlags=7) associations only \u2014 not causal proof."
+}
