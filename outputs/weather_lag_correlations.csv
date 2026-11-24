@@ -1,0 +1,85 @@
+commodity,weather_driver,weather_col,outcome_metric,outcome_col,lag_weeks,n_obs,spearman_rho,p_value,significant_5pct
+Tomato,Rainfall Anomaly (mm),rainfall_anomaly_mm,Modal Price (Rs/qtl),modal_price_mean,0,513,0.0489,0.2694,False
+Tomato,Rainfall Anomaly (mm),rainfall_anomaly_mm,Modal Price (Rs/qtl),modal_price_mean,1,512,0.0536,0.2261,False
+Tomato,Rainfall Anomaly (mm),rainfall_anomaly_mm,Modal Price (Rs/qtl),modal_price_mean,2,511,0.0357,0.4202,False
+Tomato,Rainfall Anomaly (mm),rainfall_anomaly_mm,Modal Price (Rs/qtl),modal_price_mean,3,510,0.0184,0.6779,False
+Tomato,Rainfall Anomaly (mm),rainfall_anomaly_mm,Modal Price (Rs/qtl),modal_price_mean,4,509,0.0244,0.5831,False
+Tomato,Rainfall Anomaly (mm),rainfall_anomaly_mm,Modal Price (Rs/qtl),modal_price_mean,6,507,0.0843,0.0578,False
+Tomato,Rainfall Anomaly (mm),rainfall_anomaly_mm,Modal Price (Rs/qtl),modal_price_mean,8,505,0.0721,0.1055,False
+Tomato,Rainfall Anomaly (mm),rainfall_anomaly_mm,4-Week Price Volatility (%),volatility_4w_cv,0,513,-0.0292,0.5094,False
+Tomato,Rainfall Anomaly (mm),rainfall_anomaly_mm,4-Week Price Volatility (%),volatility_4w_cv,1,513,-0.0401,0.3647,False
+Tomato,Rainfall Anomaly (mm),rainfall_anomaly_mm,4-Week Price Volatility (%),volatility_4w_cv,2,512,-0.0421,0.3418,False
+Tomato,Rainfall Anomaly (mm),rainfall_anomaly_mm,4-Week Price Volatility (%),volatility_4w_cv,3,511,-0.0435,0.3265,False
+Tomato,Rainfall Anomaly (mm),rainfall_anomaly_mm,4-Week Price Volatility (%),volatility_4w_cv,4,510,-0.0624,0.1596,False
+Tomato,Rainfall Anomaly (mm),rainfall_anomaly_mm,4-Week Price Volatility (%),volatility_4w_cv,6,508,0.0269,0.5457,False
+Tomato,Rainfall Anomaly (mm),rainfall_anomaly_mm,4-Week Price Volatility (%),volatility_4w_cv,8,506,0.0169,0.705,False
+Tomato,Rainfall Anomaly (mm),rainfall_anomaly_mm,Weekly Arrivals (Tonnes/Qtl),quantity_sum,0,504,-0.0254,0.5688,False
+Tomato,Rainfall Anomaly (mm),rainfall_anomaly_mm,Weekly Arrivals (Tonnes/Qtl),quantity_sum,1,503,-0.0495,0.2679,False
+Tomato,Rainfall Anomaly (mm),rainfall_anomaly_mm,Weekly Arrivals (Tonnes/Qtl),quantity_sum,2,502,-0.028,0.5311,False
+Tomato,Rainfall Anomaly (mm),rainfall_anomaly_mm,Weekly Arrivals (Tonnes/Qtl),quantity_sum,3,501,-0.0303,0.4987,False
+Tomato,Rainfall Anomaly (mm),rainfall_anomaly_mm,Weekly Arrivals (Tonnes/Qtl),quantity_sum,4,500,-0.0229,0.61,False
+Tomato,Rainfall Anomaly (mm),rainfall_anomaly_mm,Weekly Arrivals (Tonnes/Qtl),quantity_sum,6,498,-0.0428,0.3405,False
+Tomato,Rainfall Anomaly (mm),rainfall_anomaly_mm,Weekly Arrivals (Tonnes/Qtl),quantity_sum,8,496,0.0094,0.834,False
+Tomato,Max Temp Anomaly (C),temp_max_anomaly_c,Modal Price (Rs/qtl),modal_price_mean,0,513,0.0043,0.9226,False
+Tomato,Max Temp Anomaly (C),temp_max_anomaly_c,Modal Price (Rs/qtl),modal_price_mean,1,512,0.0171,0.6995,False
+Tomato,Max Temp Anomaly (C),temp_max_anomaly_c,Modal Price (Rs/qtl),modal_price_mean,2,511,0.0498,0.2609,False
+Tomato,Max Temp Anomaly (C),temp_max_anomaly_c,Modal Price (Rs/qtl),modal_price_mean,3,510,0.0871,0.0492,True
+Tomato,Max Temp Anomaly (C),temp_max_anomaly_c,Modal Price (Rs/qtl),modal_price_mean,4,509,0.1086,0.0142,True
+Tomato,Max Temp Anomaly (C),temp_max_anomaly_c,Modal Price (Rs/qtl),modal_price_mean,6,507,0.1529,0.0005,True
+Tomato,Max Temp Anomaly (C),temp_max_anomaly_c,Modal Price (Rs/qtl),modal_price_mean,8,505,0.2077,0.0,True
+Tomato,Max Temp Anomaly (C),temp_max_anomaly_c,4-Week Price Volatility (%),volatility_4w_cv,0,513,0.0112,0.8007,False
+Tomato,Max Temp Anomaly (C),temp_max_anomaly_c,4-Week Price Volatility (%),volatility_4w_cv,1,513,-0.0279,0.5276,False
+Tomato,Max Temp Anomaly (C),temp_max_anomaly_c,4-Week Price Volatility (%),volatility_4w_cv,2,512,-0.032,0.4706,False
+Tomato,Max Temp Anomaly (C),temp_max_anomaly_c,4-Week Price Volatility (%),volatility_4w_cv,3,511,-0.0387,0.383,False
+Tomato,Max Temp Anomaly (C),temp_max_anomaly_c,4-Week Price Volatility (%),volatility_4w_cv,4,510,-0.01,0.8221,False
+Tomato,Max Temp Anomaly (C),temp_max_anomaly_c,4-Week Price Volatility (%),volatility_4w_cv,6,508,0.0238,0.5919,False
+Tomato,Max Temp Anomaly (C),temp_max_anomaly_c,4-Week Price Volatility (%),volatility_4w_cv,8,506,0.0295,0.5072,False
+Tomato,Max Temp Anomaly (C),temp_max_anomaly_c,Weekly Arrivals (Tonnes/Qtl),quantity_sum,0,504,-0.0574,0.1985,False
+Tomato,Max Temp Anomaly (C),temp_max_anomaly_c,Weekly Arrivals (Tonnes/Qtl),quantity_sum,1,503,-0.0657,0.1414,False
+Tomato,Max Temp Anomaly (C),temp_max_anomaly_c,Weekly Arrivals (Tonnes/Qtl),quantity_sum,2,502,-0.103,0.021,True
+Tomato,Max Temp Anomaly (C),temp_max_anomaly_c,Weekly Arrivals (Tonnes/Qtl),quantity_sum,3,501,-0.1369,0.0021,True
+Tomato,Max Temp Anomaly (C),temp_max_anomaly_c,Weekly Arrivals (Tonnes/Qtl),quantity_sum,4,500,-0.1505,0.0007,True
+Tomato,Max Temp Anomaly (C),temp_max_anomaly_c,Weekly Arrivals (Tonnes/Qtl),quantity_sum,6,498,-0.2006,0.0,True
+Tomato,Max Temp Anomaly (C),temp_max_anomaly_c,Weekly Arrivals (Tonnes/Qtl),quantity_sum,8,496,-0.2022,0.0,True
+Onion,Rainfall Anomaly (mm),rainfall_anomaly_mm,Modal Price (Rs/qtl),modal_price_mean,0,509,0.1228,0.0056,True
+Onion,Rainfall Anomaly (mm),rainfall_anomaly_mm,Modal Price (Rs/qtl),modal_price_mean,1,508,0.118,0.0077,True
+Onion,Rainfall Anomaly (mm),rainfall_anomaly_mm,Modal Price (Rs/qtl),modal_price_mean,2,507,0.0966,0.0297,True
+Onion,Rainfall Anomaly (mm),rainfall_anomaly_mm,Modal Price (Rs/qtl),modal_price_mean,3,506,0.0912,0.0403,True
+Onion,Rainfall Anomaly (mm),rainfall_anomaly_mm,Modal Price (Rs/qtl),modal_price_mean,4,505,0.0924,0.0379,True
+Onion,Rainfall Anomaly (mm),rainfall_anomaly_mm,Modal Price (Rs/qtl),modal_price_mean,6,503,0.1159,0.0093,True
+Onion,Rainfall Anomaly (mm),rainfall_anomaly_mm,Modal Price (Rs/qtl),modal_price_mean,8,501,0.1248,0.0052,True
+Onion,Rainfall Anomaly (mm),rainfall_anomaly_mm,4-Week Price Volatility (%),volatility_4w_cv,0,510,0.0909,0.0402,True
+Onion,Rainfall Anomaly (mm),rainfall_anomaly_mm,4-Week Price Volatility (%),volatility_4w_cv,1,510,0.05,0.2602,False
+Onion,Rainfall Anomaly (mm),rainfall_anomaly_mm,4-Week Price Volatility (%),volatility_4w_cv,2,509,0.0206,0.6431,False
+Onion,Rainfall Anomaly (mm),rainfall_anomaly_mm,4-Week Price Volatility (%),volatility_4w_cv,3,508,-0.0072,0.8716,False
+Onion,Rainfall Anomaly (mm),rainfall_anomaly_mm,4-Week Price Volatility (%),volatility_4w_cv,4,507,0.0128,0.774,False
+Onion,Rainfall Anomaly (mm),rainfall_anomaly_mm,4-Week Price Volatility (%),volatility_4w_cv,6,505,0.0891,0.0453,True
+Onion,Rainfall Anomaly (mm),rainfall_anomaly_mm,4-Week Price Volatility (%),volatility_4w_cv,8,503,0.0614,0.1689,False
+Onion,Rainfall Anomaly (mm),rainfall_anomaly_mm,Weekly Arrivals (Tonnes/Qtl),quantity_sum,0,504,-0.0757,0.0895,False
+Onion,Rainfall Anomaly (mm),rainfall_anomaly_mm,Weekly Arrivals (Tonnes/Qtl),quantity_sum,1,503,-0.0871,0.0508,False
+Onion,Rainfall Anomaly (mm),rainfall_anomaly_mm,Weekly Arrivals (Tonnes/Qtl),quantity_sum,2,502,-0.0635,0.1552,False
+Onion,Rainfall Anomaly (mm),rainfall_anomaly_mm,Weekly Arrivals (Tonnes/Qtl),quantity_sum,3,501,-0.0565,0.2072,False
+Onion,Rainfall Anomaly (mm),rainfall_anomaly_mm,Weekly Arrivals (Tonnes/Qtl),quantity_sum,4,500,-0.0507,0.2582,False
+Onion,Rainfall Anomaly (mm),rainfall_anomaly_mm,Weekly Arrivals (Tonnes/Qtl),quantity_sum,6,498,-0.0477,0.2885,False
+Onion,Rainfall Anomaly (mm),rainfall_anomaly_mm,Weekly Arrivals (Tonnes/Qtl),quantity_sum,8,496,-0.0012,0.9782,False
+Onion,Max Temp Anomaly (C),temp_max_anomaly_c,Modal Price (Rs/qtl),modal_price_mean,0,509,-0.085,0.0553,False
+Onion,Max Temp Anomaly (C),temp_max_anomaly_c,Modal Price (Rs/qtl),modal_price_mean,1,508,-0.0936,0.0349,True
+Onion,Max Temp Anomaly (C),temp_max_anomaly_c,Modal Price (Rs/qtl),modal_price_mean,2,507,-0.0877,0.0485,True
+Onion,Max Temp Anomaly (C),temp_max_anomaly_c,Modal Price (Rs/qtl),modal_price_mean,3,506,-0.0801,0.0718,False
+Onion,Max Temp Anomaly (C),temp_max_anomaly_c,Modal Price (Rs/qtl),modal_price_mean,4,505,-0.0734,0.0996,False
+Onion,Max Temp Anomaly (C),temp_max_anomaly_c,Modal Price (Rs/qtl),modal_price_mean,6,503,-0.0896,0.0446,True
+Onion,Max Temp Anomaly (C),temp_max_anomaly_c,Modal Price (Rs/qtl),modal_price_mean,8,501,-0.0756,0.0911,False
+Onion,Max Temp Anomaly (C),temp_max_anomaly_c,4-Week Price Volatility (%),volatility_4w_cv,0,510,-0.0719,0.1047,False
+Onion,Max Temp Anomaly (C),temp_max_anomaly_c,4-Week Price Volatility (%),volatility_4w_cv,1,510,-0.0443,0.3182,False
+Onion,Max Temp Anomaly (C),temp_max_anomaly_c,4-Week Price Volatility (%),volatility_4w_cv,2,509,-0.0205,0.6445,False
+Onion,Max Temp Anomaly (C),temp_max_anomaly_c,4-Week Price Volatility (%),volatility_4w_cv,3,508,-0.0134,0.7639,False
+Onion,Max Temp Anomaly (C),temp_max_anomaly_c,4-Week Price Volatility (%),volatility_4w_cv,4,507,-0.051,0.2515,False
+Onion,Max Temp Anomaly (C),temp_max_anomaly_c,4-Week Price Volatility (%),volatility_4w_cv,6,505,-0.0894,0.0446,True
+Onion,Max Temp Anomaly (C),temp_max_anomaly_c,4-Week Price Volatility (%),volatility_4w_cv,8,503,0.0412,0.3565,False
+Onion,Max Temp Anomaly (C),temp_max_anomaly_c,Weekly Arrivals (Tonnes/Qtl),quantity_sum,0,504,0.0566,0.2047,False
+Onion,Max Temp Anomaly (C),temp_max_anomaly_c,Weekly Arrivals (Tonnes/Qtl),quantity_sum,1,503,0.0343,0.4429,False
+Onion,Max Temp Anomaly (C),temp_max_anomaly_c,Weekly Arrivals (Tonnes/Qtl),quantity_sum,2,502,-0.0035,0.9368,False
+Onion,Max Temp Anomaly (C),temp_max_anomaly_c,Weekly Arrivals (Tonnes/Qtl),quantity_sum,3,501,-0.0242,0.589,False
+Onion,Max Temp Anomaly (C),temp_max_anomaly_c,Weekly Arrivals (Tonnes/Qtl),quantity_sum,4,500,0.0013,0.9765,False
+Onion,Max Temp Anomaly (C),temp_max_anomaly_c,Weekly Arrivals (Tonnes/Qtl),quantity_sum,6,498,-0.0237,0.5971,False
+Onion,Max Temp Anomaly (C),temp_max_anomaly_c,Weekly Arrivals (Tonnes/Qtl),quantity_sum,8,496,-0.0701,0.119,False

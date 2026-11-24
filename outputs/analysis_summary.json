@@ -1,77 +1,40 @@
 {
-  "train_end_date": "2024-12-31",
-  "test_start_date": "2025-01-01",
-  "model_a_features": [
-    "modal_price_lag1",
-    "modal_price_lag3",
-    "modal_price_lag7",
-    "price_roll7_mean_lag1",
-    "price_roll14_std_lag1",
-    "price_spread_lag1",
-    "quantity_lag1",
-    "quantity_reported_lag1",
-    "cpi_karnataka_general",
-    "cpi_national_vegetables"
-  ],
-  "model_b_features": [
-    "modal_price_lag1",
-    "modal_price_lag3",
-    "modal_price_lag7",
-    "price_roll7_mean_lag1",
-    "price_roll14_std_lag1",
-    "price_spread_lag1",
-    "quantity_lag1",
-    "quantity_reported_lag1",
-    "cpi_karnataka_general",
-    "cpi_national_vegetables",
-    "rainfall_mm_lag1",
-    "rainfall_7d_sum_lag1",
-    "rainfall_anomaly_mm_lag1",
-    "temp_max_anomaly_c_lag1",
-    "temp_min_anomaly_c_lag1",
-    "temp_range_c_lag1"
-  ],
-  "weather_delta_B_minus_A": {
+  "scope": "Karnataka Tomato & Onion Weekly Panel (2016-2025)",
+  "train_window": "2016-01-03..2024-12-31",
+  "test_window": "2025-01-01..2025-11-02",
+  "total_weeks_per_commodity": 514,
+  "best_models_2025": {
     "Tomato": {
-      "Ridge Regression": {
-        "mae_delta_B_minus_A": 7.522,
-        "rmse_delta_B_minus_A": 3.891,
-        "weather_improved_mae": false,
-        "weather_improved_rmse": false
-      },
-      "Random Forest": {
-        "mae_delta_B_minus_A": 4.641,
-        "rmse_delta_B_minus_A": 2.779,
-        "weather_improved_mae": false,
-        "weather_improved_rmse": false
-      },
-      "XGBoost": {
-        "mae_delta_B_minus_A": 48.209,
-        "rmse_delta_B_minus_A": 43.037,
-        "weather_improved_mae": false,
-        "weather_improved_rmse": false
-      }
+      "naive_rmse": 185.454,
+      "naive_mape_pct": 9.356,
+      "best_model_name": "Ridge",
+      "best_feature_set": "Model A (No Weather)",
+      "best_rmse": 156.071,
+      "best_mape_pct": 8.459,
+      "best_r2": 0.888,
+      "beats_naive": true,
+      "model_a_best_rmse": 156.071,
+      "model_b_best_rmse": 193.058,
+      "weather_helped": false
     },
     "Onion": {
-      "Ridge Regression": {
-        "mae_delta_B_minus_A": 24.756,
-        "rmse_delta_B_minus_A": 28.332,
-        "weather_improved_mae": false,
-        "weather_improved_rmse": false
-      },
-      "Random Forest": {
-        "mae_delta_B_minus_A": -30.332,
-        "rmse_delta_B_minus_A": -22.726,
-        "weather_improved_mae": true,
-        "weather_improved_rmse": true
-      },
-      "XGBoost": {
-        "mae_delta_B_minus_A": 39.856,
-        "rmse_delta_B_minus_A": 17.135,
-        "weather_improved_mae": false,
-        "weather_improved_rmse": false
-      }
+      "naive_rmse": 218.447,
+      "naive_mape_pct": 7.842,
+      "best_model_name": "Random Forest",
+      "best_feature_set": "Model B (+ Weather)",
+      "best_rmse": 217.684,
+      "best_mape_pct": 7.643,
+      "best_r2": 0.7945,
+      "beats_naive": true,
+      "model_a_best_rmse": 218.405,
+      "model_b_best_rmse": 217.684,
+      "weather_helped": true
     }
   },
-  "disclaimer": "Observational OLS/HAC (Newey-West, maxlags=7) associations only \u2014 not causal proof."
+  "plots_generated": [
+    "outputs\\plots\\01_price_trends_volatility.png",
+    "outputs\\plots\\02_weather_shocks_and_arrivals.png",
+    "outputs\\plots\\03_cpi_wholesale_comparison.png",
+    "outputs\\plots\\04_forecast_actual_vs_predicted.png"
+  ]
 }

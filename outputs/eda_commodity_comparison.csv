@@ -1,3 +1,3 @@
-commodity,storage_profile,price_days_observed,quantity_days_observed,modal_price_mean,modal_price_median,modal_price_std,modal_price_cv_pct,modal_price_min,modal_price_max,price_spread_mean,volatility_14d_cv_mean_pct,volatility_30d_cv_mean_pct,daily_return_std_pct,quantity_mean_10m,quantity_total_10m
-Tomato,Perishable,336,282,1903.94,1645.16,961.73,50.51,613.33,4814.71,1168.57,14.18,19.67,15.33,1532.75,432235.0
-Onion,Semi-storable,312,267,2753.13,2720.29,845.72,30.72,990.86,5300.0,1479.31,11.91,13.25,18.43,2488.3,664375.0
+commodity,total_weeks,train_weeks,test_weeks,observed_price_weeks,observed_qty_weeks,mean_modal_price,median_modal_price,std_modal_price,overall_cv_pct,min_weekly_price,max_weekly_price,mean_4w_rolling_cv_pct,mean_weekly_arrival_qty,mean_cpi_index,mean_cpi_yoy_pct,shock_weeks
+Tomato,514,470,44,513,504,1471.64,1169.26,1043.44,70.9,350.58,7483.12,15.93,12193.6,173.91,12.94,165
+Onion,514,470,44,509,504,1703.98,1509.61,916.73,53.8,633.91,6793.1,8.15,18470.9,220.37,11.57,165

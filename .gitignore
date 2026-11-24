@@ -3,5 +3,6 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 data/raw/ceda/_cache/
+data/raw/multiyear/_cache/
 .venv/
 venv/

@@ -18,7 +18,7 @@ if errorlevel 1 (
     exit /b 1
 )
 
-if not exist "data\processed\master_daily_ka_2024_25.csv" (
+if not exist "data\processed\master_weekly_ka_2016_2025.csv" (
     echo Building processed master datasets...
     python src\build_master.py
     if errorlevel 1 (
@@ -47,3 +47,4 @@ if errorlevel 1 (
 )
 
 endlocal
+

@@ -1,17 +1,15 @@
-commodity,feature_set,model,n_train,n_test,train_range,test_range,mae,rmse,mape_pct
-Tomato,Model A (No Weather),Naive (Last Observed),251,84,2024-04-02 .. 2024-12-31,2025-01-01 .. 2025-03-31,96.505,118.177,10.55
-Tomato,Model A (No Weather),Ridge Regression,251,84,2024-04-02 .. 2024-12-31,2025-01-01 .. 2025-03-31,111.202,184.246,13.308
-Tomato,Model A (No Weather),Random Forest,251,84,2024-04-02 .. 2024-12-31,2025-01-01 .. 2025-03-31,271.762,320.565,32.862
-Tomato,Model A (No Weather),XGBoost,251,84,2024-04-02 .. 2024-12-31,2025-01-01 .. 2025-03-31,367.808,421.795,43.623
-Tomato,Model B (+ Weather),Naive (Last Observed),251,84,2024-04-02 .. 2024-12-31,2025-01-01 .. 2025-03-31,96.505,118.177,10.55
-Tomato,Model B (+ Weather),Ridge Regression,251,84,2024-04-02 .. 2024-12-31,2025-01-01 .. 2025-03-31,118.724,188.138,13.538
-Tomato,Model B (+ Weather),Random Forest,251,84,2024-04-02 .. 2024-12-31,2025-01-01 .. 2025-03-31,276.403,323.344,33.338
-Tomato,Model B (+ Weather),XGBoost,251,84,2024-04-02 .. 2024-12-31,2025-01-01 .. 2025-03-31,416.017,464.832,48.446
-Onion,Model A (No Weather),Naive (Last Observed),232,79,2024-04-02 .. 2024-12-31,2025-01-01 .. 2025-03-31,281.264,391.777,11.544
-Onion,Model A (No Weather),Ridge Regression,232,79,2024-04-02 .. 2024-12-31,2025-01-01 .. 2025-03-31,240.376,307.565,9.819
-Onion,Model A (No Weather),Random Forest,232,79,2024-04-02 .. 2024-12-31,2025-01-01 .. 2025-03-31,398.102,444.594,15.32
-Onion,Model A (No Weather),XGBoost,232,79,2024-04-02 .. 2024-12-31,2025-01-01 .. 2025-03-31,243.337,333.372,10.524
-Onion,Model B (+ Weather),Naive (Last Observed),232,79,2024-04-02 .. 2024-12-31,2025-01-01 .. 2025-03-31,281.264,391.777,11.544
-Onion,Model B (+ Weather),Ridge Regression,232,79,2024-04-02 .. 2024-12-31,2025-01-01 .. 2025-03-31,265.132,335.897,10.598
-Onion,Model B (+ Weather),Random Forest,232,79,2024-04-02 .. 2024-12-31,2025-01-01 .. 2025-03-31,367.77,421.868,14.337
-Onion,Model B (+ Weather),XGBoost,232,79,2024-04-02 .. 2024-12-31,2025-01-01 .. 2025-03-31,283.193,350.507,11.428
+commodity,feature_set,model_name,train_n,test_n,rmse,mae,mape_pct,r2,vs_naive_rmse_pct
+Tomato,Baseline,Naive (Last Week),467,44,185.454,129.797,9.356,0.8418,0.0
+Tomato,Model A (No Weather),Ridge,467,44,156.071,112.154,8.459,0.888,-15.84
+Tomato,Model A (No Weather),Random Forest,467,44,188.329,145.645,11.105,0.8369,1.55
+Tomato,Model A (No Weather),XGBoost,467,44,235.102,167.005,12.732,0.7458,26.77
+Tomato,Model B (+ Weather),Ridge,467,44,204.955,159.87,12.59,0.8068,10.52
+Tomato,Model B (+ Weather),Random Forest,467,44,193.058,149.886,11.28,0.8286,4.1
+Tomato,Model B (+ Weather),XGBoost,467,44,226.274,173.653,13.154,0.7645,22.01
+Onion,Baseline,Naive (Last Week),462,44,218.447,155.211,7.842,0.793,0.0
+Onion,Model A (No Weather),Ridge,462,44,255.909,179.844,8.906,0.7159,17.15
+Onion,Model A (No Weather),Random Forest,462,44,218.405,148.403,7.744,0.7931,-0.02
+Onion,Model A (No Weather),XGBoost,462,44,259.103,172.167,8.705,0.7088,18.61
+Onion,Model B (+ Weather),Ridge,462,44,254.595,184.591,9.278,0.7188,16.55
+Onion,Model B (+ Weather),Random Forest,462,44,217.684,145.824,7.643,0.7945,-0.35
+Onion,Model B (+ Weather),XGBoost,462,44,231.446,165.923,8.424,0.7676,5.95
