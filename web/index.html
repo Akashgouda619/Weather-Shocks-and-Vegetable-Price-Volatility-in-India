@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Onion &amp; Tomato Quality Grading + Karnataka Mandi Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <h1>Onion &amp; Tomato Quality Grading + Karnataka Mandi Intelligence</h1>
+        <p>Pre-Trained Instance Segmentation &amp; YOLO26s Ripeness AI · 10-Year Weekly Weather Shocks &amp; Price Forecasting</p>
+      </div>
+      <div class="seg-toggle" role="group" aria-label="Commodity selector">
+        <button class="seg-btn active" data-commodity="tomato">Tomato</button>
+        <button class="seg-btn" data-commodity="onion">Onion</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="nav-tabs" role="tablist">
+      <button class="tab-btn active" data-tab="tab-grading">1. Live CV Grading &amp; Valuation</button>
+      <button class="tab-btn" data-tab="tab-forecast">2. 14-Day Karnataka Forecast</button>
+      <button class="tab-btn" data-tab="tab-economics">3. 10-Year Weather &amp; Price Analytics</button>
+      <button class="tab-btn" data-tab="tab-datasets">4. Datasets &amp; Model Architecture</button>
+    </nav>
+
+    <!-- TAB 1: LIVE CV GRADING & VALUATION -->
+    <section id="tab-grading" class="tab-panel active">
+      <div class="card">
+        <div class="card-title">
+          <span>Batch Image Input — <span id="activeCommLabel">Tomato</span> Grading</span>
+          <button id="webcamBtn" class="btn btn-outline">Webcam Capture</button>
+        </div>
+        <div class="upload-row">
+          <div>
+            <div id="dropzone" class="dropzone">
+              <div style="font-size:1.7rem;">📷</div>
+              <div style="font-weight:600;">Drag &amp; drop a batch photo here</div>
+              <div style="font-size:0.82rem; color:var(--muted);">JPG, PNG, or WEBP · Instant AI quality &amp; valuation</div>
+              <button type="button" id="browseBtn" class="btn btn-primary">Choose Image File</button>
+              <input type="file" id="fileInput" accept="image/*" hidden />
+            </div>
+            <div class="cal-row">
+              <label style="display:inline-flex; align-items:center; gap:0.4rem; cursor:pointer;">
+                <input type="checkbox" id="coinCheck" />
+                <span>Reference Coin Calibration (mm):</span>
+              </label>
+              <input type="number" id="coinMm" value="23" min="10" max="80" step="1" disabled />
+            </div>
+          </div>
+
+          <div>
+            <div style="font-size:0.82rem; font-weight:600; color:var(--muted); margin-bottom:0.55rem;">
+              Quick 1-Click Test Samples (Loaded Directly from Local Datasets)
+            </div>
+            <div id="sampleFilmstrip" class="filmstrip"></div>
+          </div>
+        </div>
+
+        <div id="webcamBox" style="display:none; margin-top:1rem; padding-top:1rem; border-top:1px solid var(--border);">
+          <video id="webcamVideo" autoplay playsinline style="max-width:420px; width:100%; border-radius:12px; background:#000;"></video>
+          <canvas id="webcamCanvas" hidden></canvas>
+          <div style="margin-top:0.65rem; display:flex; gap:0.6rem;">
+            <button id="snapBtn" class="btn btn-primary">Capture &amp; Grade Frame</button>
+            <button id="closeCamBtn" class="btn btn-outline">Close Camera</button>
+          </div>
+        </div>
+
+        <div id="gradingSpinner" class="spinner">
+          <div class="spin-ring"></div>
+          <span>Validating commodity &amp; running pre-trained vision pipeline...</span>
+        </div>
+      </div>
+
+      <div id="overrideBanner" class="banner banner-safe" style="display:none;"></div>
+
+      <div class="grid-4" id="gradingKpis">
+        <div class="kpi-card">
+          <div class="kpi-label">Detected Items</div>
+          <div class="kpi-value" id="kpiCount">—</div>
+          <div class="kpi-sub" id="kpiBackend">Awaiting image</div>
+        </div>
+        <div class="kpi-card accent-onion">
+          <div class="kpi-label">Karnataka Modal Price</div>
+          <div class="kpi-value" id="kpiBasePrice">—</div>
+          <div class="kpi-sub" id="kpi7dOut">—</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Quality-Adjusted Price/kg</div>
+          <div class="kpi-value" id="kpiQaPrice">—</div>
+          <div class="kpi-sub" id="kpiMultSub">—</div>
+        </div>
+        <div class="kpi-card accent-tomato">
+          <div class="kpi-label" id="kpiRiskLabel">Spoilage / Ripeness Risk</div>
+          <div class="kpi-value" id="kpiRiskVal">—</div>
+          <div class="kpi-sub" id="kpiRiskSub">—</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title"><span>Original Input Image</span></div>
+          <img id="origImg" class="img-frame" alt="Original produce batch" />
+        </div>
+        <div class="card">
+          <div class="card-title"><span>AI Annotated Detections &amp; Grades</span></div>
+          <img id="annImg" class="img-frame" alt="AI annotated produce batch" />
+        </div>
+      </div>
+
+      <div class="card" id="itemsTableCard">
+        <div class="card-title"><span>Per-Item Quality &amp; Commercial Grade Breakdown</span></div>
+        <div class="table-wrap">
+          <table>
+            <thead id="itemsThead"></thead>
+            <tbody id="itemsTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: 14-DAY KARNATAKA FORECAST -->
+    <section id="tab-forecast" class="tab-panel">
+      <div class="grid-4">
+        <div class="kpi-card">
+          <div class="kpi-label">Latest Modal Price</div>
+          <div class="kpi-value" id="fcCurrent">—</div>
+          <div class="kpi-sub" id="fcAsOf">—</div>
+        </div>
+        <div class="kpi-card accent-tomato">
+          <div class="kpi-label">7-Day Forecast</div>
+          <div class="kpi-value" id="fc7d">—</div>
+          <div class="kpi-sub" id="fc7dPct">—</div>
+        </div>
+        <div class="kpi-card accent-onion">
+          <div class="kpi-label">14-Day Forecast</div>
+          <div class="kpi-value" id="fc14d">—</div>
+          <div class="kpi-sub">Karnataka State Wholesale</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Market Trend Regime</div>
+          <div class="kpi-value" id="fcTrend">—</div>
+          <div class="kpi-sub">Ridge + 2016–2025 Seasonal Anchor</div>
+        </div>
+      </div>
+
+      <div id="fcAdvisory" class="banner banner-info"></div>
+
+      <div class="card">
+        <div class="card-title"><span id="fcChartTitle">Karnataka — 30-Day Observed + 14-Day Wholesale Forecast (₹/kg)</span></div>
+        <div id="forecastChart" class="chart-box" style="min-height:430px;"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: 10-YEAR WEATHER & PRICE ANALYTICS -->
+    <section id="tab-economics" class="tab-panel">
+      <div class="grid-4">
+        <div class="kpi-card accent-tomato">
+          <div class="kpi-label">Tomato Volatility (2016–2025)</div>
+          <div class="kpi-value">70.9% CV</div>
+          <div class="kpi-sub">Mean ₹1,472/qtl · 513 weeks</div>
+        </div>
+        <div class="kpi-card accent-onion">
+          <div class="kpi-label">Onion Volatility (2016–2025)</div>
+          <div class="kpi-value">53.8% CV</div>
+          <div class="kpi-sub">Mean ₹1,704/qtl · 509 weeks</div>
+        </div>
+        <div class="kpi-card accent-tomato">
+          <div class="kpi-label">Tomato Heat Shock (+4 Weeks)</div>
+          <div class="kpi-value">+19.7%</div>
+          <div class="kpi-sub">₹1,680 vs ₹1,404/qtl (p = 0.0473)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">2025 Out-of-Sample ML vs. Naive</div>
+          <div class="kpi-value">Both Beat Naive</div>
+          <div class="kpi-sub">Tomato Ridge −15.8% RMSE · Onion RF (+W) 7.64% MAPE</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>10-Year Karnataka Weekly Wholesale Prices (2016–2025 · Dashed Line = 2025 Test Split)</span></div>
+        <div id="ecoPriceChart" class="chart-box"></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">
+            <span>Lagged Spearman Weather Correlations (0–8 Weeks)</span>
+            <select id="spearmanOutcome" class="select-clean">
+              <option value="modal_price_mean">Modal Price (Rs/qtl)</option>
+              <option value="quantity_sum">Weekly Arrivals</option>
+              <option value="volatility_4w_cv">4-Week Volatility (%)</option>
+            </select>
+          </div>
+          <div id="ecoSpearmanChart" class="chart-box"></div>
+        </div>
+        <div class="card">
+          <div class="card-title"><span>Karnataka Weekly Rainfall &amp; Max Temperature Shocks (Z-Score)</span></div>
+          <div id="ecoWeatherChart" class="chart-box"></div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title"><span>Weather Shock Weeks (z &gt; 1) vs. Normal Weeks (Mann–Whitney U)</span></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Commodity</th><th>Shock Type</th><th>Horizon</th><th>Shock Mean</th><th>Normal Mean</th><th>% Diff</th><th>p-value</th>
+                </tr>
+              </thead>
+              <tbody id="shockTbody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title"><span>2025 Out-of-Sample Weekly Forecast Check (44 Test Weeks)</span></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Commodity</th><th>Feature Set</th><th>Model</th><th>RMSE</th><th>MAPE</th><th>R²</th>
+                </tr>
+              </thead>
+              <tbody id="metricsTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: DATASETS & MODEL ARCHITECTURE -->
+    <section id="tab-datasets" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <span class="arch-badge">ONION PIPELINE</span>
+          <div class="card-title"><span>3-Tier Instance Segmentation + AGMARK Grading</span></div>
+          <p style="font-size:0.88rem; color:var(--muted); margin-top:0;">
+            1. <strong>Commodity Gate:</strong> Pre-trained ImageNet + Tomato cross-check + Onion skin validator rejects non-onion fruits/objects.<br/>
+            2. <strong>Tier 1–3 Segmentation:</strong> Roboflow <code>onion-grading/7</code> → local YOLO → OpenCV Watershed fallback.<br/>
+            3. <strong>AGMARK + HSV:</strong> Conservative worst-grade rule combining bulb diameter (mm), model class, and HSV rot/sprouting checks.
+          </p>
+        </div>
+        <div class="card">
+          <span class="arch-badge" style="background:#fff7ed; color:var(--tomato);">TOMATO PIPELINE</span>
+          <div class="card-title"><span>2-Stage Local YOLO26s Detector → Ripeness Classifier</span></div>
+          <p style="font-size:0.88rem; color:var(--muted); margin-top:0;">
+            1. <strong>Commodity Gate:</strong> Rejects non-tomato fruits (e.g. chikoo, apple, orange, onion) before grading.<br/>
+            2. <strong>Stage 1 (640px):</strong> Pre-trained <code>detector_yolo26s_best.pt</code> localizes every tomato bounding box.<br/>
+            3. <strong>Stage 2 (160px):</strong> 10%-padded crop classified by <code>ripeness_yolo26s-cls_best.pt</code> into <code>unripe</code>, <code>half_ripe</code>, <code>ripe</code>, or <code>rotten</code>.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Verified Local Disk Dataset Inventory</span></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Dataset / Subset</th><th>Train</th><th>Val</th><th>Test</th><th>Total Images</th><th>Classes</th></tr>
+            </thead>
+            <tbody id="datasetInvTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title"><span>Onion Dataset Proof</span></div>
+          <div id="onionGallery" class="filmstrip"></div>
+        </div>
+        <div class="card">
+          <div class="card-title"><span>Tomato Dataset Proof</span></div>
+          <div id="tomatoGallery" class="filmstrip"></div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title"><span>AGMARK Onion Grading Tiers</span></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Grade</th><th>Roboflow Class</th><th>Diameter</th><th>Price Multiplier</th></tr></thead>
+              <tbody>
+                <tr><td><span class="pill pill-a">Grade A</span></td><td>Extra Class</td><td>&ge; 55 mm</td><td>100%</td></tr>
+                <tr><td><span class="pill pill-b">Grade B</span></td><td>Class 1</td><td>40 – 55 mm</td><td>80%</td></tr>
+                <tr><td><span class="pill pill-c">Grade C</span></td><td>Class 2</td><td>30 – 40 mm</td><td>55%</td></tr>
+                <tr><td><span class="pill pill-d">Grade D</span></td><td>Reject / HSV Rot</td><td>&lt; 30 mm</td><td>0%</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title"><span>Commercial Tomato Grading Tiers</span></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Grade</th><th>Ripeness Class</th><th>Diameter</th><th>Price Multiplier</th></tr></thead>
+              <tbody>
+                <tr><td><span class="pill pill-a">Grade A</span></td><td>ripe / half_ripe</td><td>&ge; 50 mm</td><td>100%</td></tr>
+                <tr><td><span class="pill pill-b">Grade B</span></td><td>ripe / half_ripe / unripe</td><td>35 – 50 mm (or mature unripe)</td><td>70%</td></tr>
+                <tr><td><span class="pill pill-c">Grade C</span></td><td>Non-rotten</td><td>&lt; 35 mm (undersized)</td><td>45%</td></tr>
+                <tr><td><span class="pill pill-d">Grade D</span></td><td>rotten</td><td>Any</td><td>0% (Processing)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

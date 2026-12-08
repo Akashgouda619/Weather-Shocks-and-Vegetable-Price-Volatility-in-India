@@ -10,4 +10,14 @@ seaborn
 plotly
 streamlit
 pytest
+roboflow
+huggingface_hub
+python-dotenv
+pyyaml
+ultralytics>=8.4.0
+opencv-python
+fastapi
+uvicorn[standard]
+python-multipart
+albumentations
 

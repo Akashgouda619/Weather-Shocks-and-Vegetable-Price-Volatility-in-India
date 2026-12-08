@@ -6,3 +6,7 @@ data/raw/ceda/_cache/
 data/raw/multiyear/_cache/
 .venv/
 venv/
+datasets/
+models/*.pt
+models/**/*.pt
+*.npz
